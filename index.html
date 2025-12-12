@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whirlpool Customer Service Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            color: #333;
+        }
+
+        .header {
+            background: #000;
+            color: #fff;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #EFB200;
+            border-radius: 50%;
+            transform: rotate(30deg);
+            position: relative;
+        }
+
+        .logo-circle::before {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #EFB200;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .header-info {
+            text-align: right;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 450px 1fr;
+            gap: 30px;
+        }
+
+        .customer-panel {
+            background: #fff;
+            border-radius: 12px;
+            padding: 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .panel-header {
+            background: linear-gradient(135deg, #000 0%, #333 100%);
+            color: #fff;
+            padding: 20px 25px;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .panel-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .panel-subtitle {
+            font-size: 13px;
+            color: #EFB200;
+        }
+
+        .panel-content {
+            padding: 25px;
+        }
+
+        .info-group {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-group:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .info-value {
+            font-size: 16px;
+            color: #000;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .status-authenticated {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .order-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #EFB200;
+        }
+
+        .order-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .order-name {
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .order-model {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .order-status {
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-delivered {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            color: #ffc107;
+            font-weight: 600;
+        }
+
+        .main-content {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #EFB200;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 18px 24px;
+            background: transparent;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -3px;
+        }
+
+        .tab:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .tab.active {
+            background: #fff;
+            color: #000;
+            border-bottom-color: #EFB200;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.3s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .plan-card {
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #EFB200 0%, #ffc933 100%);
+        }
+
+        .plan-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: #EFB200;
+        }
+
+        .plan-badge {
+            background: #EFB200;
+            color: #000;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .plan-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 8px;
+        }
+
+        .plan-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: #EFB200;
+            margin-bottom: 5px;
+        }
+
+        .price-period {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .plan-features li {
+            padding: 8px 0;
+            display: flex;
+            align-items: start;
+            gap: 10px;
+            color: #555;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            color: #EFB200;
+            font-weight: 700;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .select-btn {
+            background: #000;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            font-size: 14px;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .select-btn:hover {
+            background: #EFB200;
+            color: #000;
+        }
+
+        .objection-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 5px solid #EFB200;
+        }
+
+        .objection-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .objection-content {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .objection-content strong {
+            color: #000;
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+
+        .script-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .script-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #EFB200;
+            margin-bottom: 12px;
+        }
+
+        .script-text {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #000 0%, #333 100%);
+            color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #EFB200;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #fffbf0 0%, #fff9e6 100%);
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #EFB200;
+            margin-bottom: 20px;
+        }
+
+        .tip-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .tip-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 8px;
+        }
+
+        .tip-text {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .warranty-alert {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 5px solid #EFB200;
+        }
+
+        .warranty-alert-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 10px;
+        }
+
+        .warranty-alert-text {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <div class="logo-circle"></div>
+            <div class="logo-text">WHIRLPOOL</div>
+        </div>
+        <div class="header-info">
+            <div><strong>Customer Service Portal</strong></div>
+            <div>Agent Dashboard - Warranty Extension</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Customer Information Panel -->
+        <div class="customer-panel">
+            <div class="panel-header">
+                <div class="panel-title">Customer Information</div>
+                <div class="panel-subtitle">Active Session</div>
+            </div>
+            
+            <div class="panel-content">
+                <div class="info-group">
+                    <div class="info-label">Customer Name</div>
+                    <div class="info-value">Liam O'Malley</div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Customer ID</div>
+                    <div class="info-value">#97979797</div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Authentication Status</div>
+                    <div class="info-value">
+                        <span class="status-badge status-authenticated">✓ AUTHENTICATED</span>
+                    </div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Order History</div>
+                    
+                    <div class="order-item">
+                        <div class="order-name">Whirlpool Top Load Washer</div>
+                        <div class="order-model">Model: WTW8127LW</div>
+                        <div class="order-status">
+                            <span class="status-delivered">✓ Delivered</span>
+                            <span>12/23/2023</span>
+                        </div>
+                    </div>
+
+                    <div class="order-item">
+                        <div class="order-name">Whirlpool Dryer</div>
+                        <div class="order-model">Model: WED8127LW</div>
+                        <div class="order-status">
+                            <span class="status-delivered">✓ Delivered</span>
+                            <span>12/23/2023</span>
+                        </div>
+                    </div>
+
+                    <div class="order-item">
+                        <div class="order-name">Drive Belt Unit</div>
+                        <div class="order-model">Part #: W10547290</div>
+                        <div class="order-status">
+                            <span class="status-pending">⏱ Not Shipped Yet</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Account Notes</div>
+                    <div style="font-size: 13px; color: #666; line-height: 1.5;">
+                        • 2 major appliances purchased<br>
+                        • Nearly 1 year since delivery<br>
+                        • Eligible for warranty extension<br>
+                        • Bundle discount available
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content with Tabs -->
+        <div class="main-content">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab(0)">Warranty Plans</button>
+                <button class="tab" onclick="switchTab(1)">Sales Script</button>
+                <button class="tab" onclick="switchTab(2)">Objection Handling</button>
+            </div>
+
+            <!-- Tab 1: Warranty Plans -->
+            <div class="tab-content active">
+                <div class="warranty-alert">
+                    <div class="warranty-alert-title">⚠️ Warranty Expiration Alert</div>
+                    <div class="warranty-alert-text">
+                        <strong>Action Required:</strong> Liam's washer and dryer were delivered on 12/23/2023. The standard manufacturer warranty expires on 12/23/2024 (EXPIRED). This is a critical opportunity to offer extended protection before any issues arise.
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <div class="stat-number">$1,200+</div>
+                        <div class="stat-label">Avg Repair Cost (Both Units)</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">Appliances Eligible</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">20%</div>
+                        <div class="stat-label">Bundle Discount</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">$0</div>
+                        <div class="stat-label">Deductible</div>
+                    </div>
+                </div>
+
+                <div class="plans-grid">
+                    <div class="plan-card">
+                        <div class="plan-badge">SINGLE APPLIANCE</div>
+                        <div class="plan-name">Essential Care</div>
+                        <div class="plan-price">$34.95</div>
+                        <div class="price-period">per month / per appliance</div>
+                        <ul class="plan-features">
+                            <li>1 Year Extended Coverage</li>
+                            <li>Parts & labor covered</li>
+                            <li>Factory Certified Parts</li>
+                            <li>No deductible</li>
+                            <li>US-based support</li>
+                            <li>Routine maintenance</li>
+                        </ul>
+                        <button class="select-btn">Select Plan</button>
+                    </div>
+
+                    <div class="plan-card">
+                        <div class="plan-badge">RECOMMENDED - BUNDLE</div>
+                        <div class="plan-name">Complete Care Bundle</div>
+                        <div class="plan-price">$87.92</div>
+                        <div class="price-period">per month / both appliances</div>
+                        <ul class="plan-features">
+                            <li>3 Year Extended Coverage (BOTH)</li>
+                            <li>All Essential Care benefits</li>
+                            <li>Priority service scheduling</li>
+                            <li>Annual preventive maintenance</li>
+                            <li>Save 20% with bundle</li>
+                            <li>Transferable coverage</li>
+                        </ul>
+                        <button class="select-btn">Select Plan</button>
+                    </div>
+
+                    <div class="plan-card">
+                        <div class="plan-badge">MAXIMUM PROTECTION</div>
+                        <div class="plan-name">Premium Care Bundle</div>
+                        <div class="plan-price">$119.92</div>
+                        <div class="price-period">per month / both appliances</div>
+                        <ul class="plan-features">
+                            <li>5 Year Extended Coverage (BOTH)</li>
+                            <li>All Complete Care benefits</li>
+                            <li>Same-day service available</li>
+                            <li>Appliance replacement option</li>
+                            <li>Save 30% vs individual plans</li>
+                            <li>Food spoilage reimbursement</li>
+                        </ul>
+                        <button class="select-btn">Select Plan</button>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <div class="tip-icon">💡</div>
+                    <div class="tip-title">Agent Tip: Lead with Bundle Value</div>
+                    <div class="tip-text">
+                        Liam has TWO appliances. Start by presenting the Complete Care Bundle at $87.92/month for BOTH units rather than individual plans. Emphasize that protecting both appliances costs less than most single appliance premium plans, and he'll save 20% compared to covering them separately.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Sales Script -->
+            <div class="tab-content">
+                <div class="script-box">
+                    <div class="script-title">🎯 Opening Script</div>
+                    <div class="script-text">
+                        "Hi Liam, I see you purchased your Whirlpool washer and dryer almost a year ago. How have they been performing for you? ... That's great! I'm actually calling because I noticed your manufacturer's warranty is about to expire on December 23rd. I wanted to reach out before that happens because we have some excellent extended protection options that can save you from unexpected repair costs down the road."
+                    </div>
+                </div>
+
+                <div class="script-box">
+                    <div class="script-title">💰 Value Proposition</div>
+                    <div class="script-text">
+                        "Here's something many customers don't realize - a washer transmission repair typically costs between $300-$800, and a dryer heating element replacement runs $200-$400. With both of your appliances, you could be looking at over $1,200 in potential repair costs. Our Complete Care Bundle covers BOTH your washer and dryer for just $87.92 per month - that's less than the cost of a single major repair."
+                    </div>
+                </div>
+
+                <div class="script-box">
+                    <div class="script-title">🎁 Bundle Benefit Highlight</div>
+                    <div class="script-text">
+                        "Since you have both the washer and dryer, you're eligible for our bundle discount. Instead of paying for two separate plans, you save 20% by protecting both appliances together. You also get priority scheduling, annual preventive maintenance visits, and everything's covered with zero deductible. Think of it as peace of mind for your entire laundry room."
+                    </div>
+                </div>
+
+                <div class="script-box">
+                    <div class="script-title">⏰ Urgency Builder</div>
+                    <div class="script-text">
+                        "The important thing is that once your manufacturer warranty expires in just a few weeks, any repairs will be out-of-pocket expenses. And statistically, appliances are most likely to need service in years 2-5 of ownership - right after the standard warranty ends. By enrolling today, you're covered the moment your manufacturer warranty expires with no gap in protection."
+                    </div>
+                </div>
+
+                <div class="script-box">
+                    <div class="script-title">✅ Closing Question</div>
+                    <div class="script-text">
+                        "Would you like me to get you enrolled in the Complete Care Bundle today? I can set it up so you're covered before your warranty expires, and you can choose to pay monthly or save even more with an annual payment option. Which payment structure works better for your budget?"
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <div class="tip-icon">🎯</div>
+                    <div class="tip-title">Agent Reminder: Assumptive Close</div>
+                    <div class="tip-text">
+                        Notice the closing question offers a choice between payment options, not whether to purchase. This assumptive approach increases conversion rates by moving the conversation forward rather than giving an easy "no" option.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Objection Handling -->
+            <div class="tab-content">
+                <div class="objection-section">
+                    <div class="objection-title">💬 "It's too expensive."</div>
+                    <div class="objection-content">
+                        <strong>Response:</strong>
+                        "I totally understand budget concerns. Let me put this in perspective - $87.92 per month for BOTH appliances breaks down to about $2.90 per day. That's less than a cup of coffee. Compare that to a single washer transmission repair at $800, which you'd have to pay all at once. This plan spreads out the cost and protects you from those surprise bills. We also offer payment plan options if monthly works better for you."
+                        
+                        <strong>Alternative Approach:</strong>
+                        "What if we started with just the washer on the Essential Care plan at $34.95/month? That's your most critical appliance, and you can always add the dryer later."
+                    </div>
+                </div>
+
+                <div class="objection-section">
+                    <div class="objection-title">💬 "I'll think about it."</div>
+                    <div class="objection-content">
+                        <strong>Response:</strong>
+                        "Absolutely, it's an important decision. Can I ask - is there something specific you'd like to think about? Is it the coverage details, the price, or something else? ... I ask because your warranty expires on December 23rd, which is only [X] days away. After that date, any issues won't be covered and you'll be paying full price for repairs. Would it help if I sent you a summary email you can review today?"
+                        
+                        <strong>Follow-up:</strong>
+                        "Many customers tell me they wished they'd enrolled sooner after facing a $600 repair bill. What questions can I answer right now so you have all the information you need?"
+                    </div>
+                </div>
+
+                <div class="objection-section">
+                    <div class="objection-title">💬 "My appliances are still new."</div>
+                    <div class="objection-content">
+                        <strong>Response:</strong>
+                        "You're right, and that's actually the perfect time to get coverage! Here's why - appliances are most vulnerable in years 2-5, right after the manufacturer warranty expires. Electronic control boards, motors, and other components start to show wear. And here's the key: you can't get coverage AFTER something breaks. It's like waiting until after an accident to buy car insurance. The fact that everything's working great now means you'll be approved instantly with no inspections needed."
+                        
+                        <strong>Data Point:</strong>
+                        "According to our service data, 40% of washers and 35% of dryers need some type of repair between years 2-4. That's why smart appliance owners protect themselves now, while everything's working perfectly."
+                    </div>
+                </div>
+
+                <div class="objection-section">
+                    <div class="objection-title">💬 "I can just pay for repairs if needed."</div>
+                    <div class="objection-content">
+                        <strong>Response:</strong>
+                        "That's one approach, and some customers do that. Let me share some numbers though. A washer transmission averages $800, a control board runs $400-600, and if you need a house call plus labor, you're looking at another $150-300. Just ONE major repair could cost you more than 9 months of coverage for both appliances. And if you have TWO repairs - which isn't uncommon with laundry pairs - you could spend $1,500+ out of pocket. This plan caps your costs at a predictable monthly amount with unlimited repairs."
+                        
+                        <strong>Risk Reversal:</strong>
+                        "Plus, there's no risk here - we have a 30-day satisfaction guarantee. If you change your mind for any reason in the first 30 days, we'll refund every penny. Why not protect yourself and you can always cancel if you decide it's not for you?"
+                    </div>
+                </div>
+
+                <div class="objection-section">
+                    <div class="objection-title">💬 "I need to talk to my spouse/partner."</div>
+                    <div class="objection-content">
+                        <strong>Response:</strong>
+                        "That makes perfect sense - this is a household decision. Would it be helpful if I stayed on the line while you discuss it? Or I can call back at a time when you're both available. When would work best? ... Here's what I'll do - I'll send you a detailed email right now with all the plan options, pricing, and benefits. That way you have everything in writing to review together. Can I schedule a follow-up call for tomorrow to answer any questions you both might have?"
+                        
+                        <strong>Urgency Reminder:</strong>
+                        "Just keep in mind your warranty expires on the 23rd, so ideally we'd want to have you enrolled by [date] to avoid any coverage gap."
+                    </div>
+                </div>
+
+                <div class="objection-section">
+                    <div class="objection-title">💬 "Do I really need this for a dryer?"</div>
+                    <div class="objection-content">
+                        <strong>Response:</strong>
+                        "Great question! Dryers actually have several expensive components - the heating element, thermal fuse, drum rollers, and drive belt all wear out over time. A heating element replacement alone costs $200-400, and if the drum needs work, you're looking at $300+. But here's the real benefit - when you bundle your dryer with your washer, you save 20%. You're essentially getting dryer coverage at a discount. If you only covered the washer, you'd pay $34.95. By adding the dryer, you go to $87.92 for BOTH - that's only $52.97 for the dryer, when it would normally cost $69.90 separately."
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <div class="tip-icon">⚡</div>
+                    <div class="tip-title">Agent Success Tip: The "Feel, Felt, Found" Method</div>
+                    <div class="tip-text">
+                        When facing objections, use: "I understand how you FEEL. Many customers FELT the same way. But what they FOUND was..." This empathizes with the customer while positioning you as an expert who has helped others in similar situations.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(index) {
+            // Remove active class from all tabs and content
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // Add active class to selected tab and content
+            tabs[index].classList.add('active');
+            contents[index].classList.add('active');
+        }
+    </script>
+</body>
